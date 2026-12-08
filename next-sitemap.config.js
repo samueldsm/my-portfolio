@@ -1,5 +1,6 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: process.env.NEXT_PUBLIC_VERCEL_URL,
+  siteUrl: `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'samuelsantiesteban.vercel.app'}`,
+  exclude: ['/es/case-studies/portfolio', '/en/casos/portafolio'],
   generateRobotsTxt: true
 }
