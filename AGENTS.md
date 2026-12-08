@@ -20,3 +20,10 @@ Si existe `.codegraph/` en la raíz, usa `codegraph_explore` antes de buscar tex
 - En cambios visuales considera móvil y escritorio, teclado, nombres accesibles, contraste y movimiento reducido. La información esencial no debe depender de animaciones ni de un asistente.
 - Para IA, explica datos, permisos, transferencias externas, costos y límites; prueba respuestas sin evidencia y fallos. El asistente público no debe tener acceso administrativo a GitHub ni a código privado.
 - Elige comprobaciones proporcionales con los scripts de `package.json` y pruebas de navegador para interacciones cuando sea posible. Informa resultados y límites. No cambies dependencias o despliegue sin relación con la tarea.
+
+## Skills del proyecto
+
+- Para una auditoría de seguridad del repositorio, usa `security-guardian:security-audit` cuando esté disponible en el entorno.
+- Para implementar o revisar rutas, metadatos, idioma, accesibilidad o contenido del portafolio, sigue [nextjs-portfolio](.agents/skills/nextjs-portfolio/SKILL.md).
+- Para revisar defensivamente dependencias y superficie de ataque de Next.js, sigue [nextjs-security-review](.agents/skills/nextjs-security-review/SKILL.md).
+- Antes de considerar lista una publicación, sigue [portfolio-release-check](.agents/skills/portfolio-release-check/SKILL.md). La skill no autoriza integrar cambios ni desplegarlos.

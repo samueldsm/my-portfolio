@@ -1,6 +1,5 @@
 import Link from 'next/link'
 
-import { LanguageDocument } from './LanguageDocument'
 
 type Locale = 'en' | 'es'
 
@@ -103,7 +102,6 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
 
   return (
     <>
-      <LanguageDocument locale={locale} />
       <main className="overflow-hidden">
         <div className="mx-auto max-w-6xl px-6 py-6 sm:px-10 lg:px-12">
           <header className="flex items-center justify-between border-b border-slate-700/70 pb-5">
