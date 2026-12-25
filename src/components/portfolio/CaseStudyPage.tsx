@@ -19,15 +19,26 @@ const copy = {
     eyebrow: 'Caso de estudio · Portafolio',
     title: 'Un portafolio que explica el trabajo antes de pedir una conversación.',
     intro:
-      'La versión anterior reunía experiencia y proyectos en una sola página. Esta iteración reorganiza esa información para que alguien que llegue desde una candidatura pueda entender el perfil, revisar un ejemplo y encontrar cómo contactar.',
+      'Reorganicé mi portafolio para que alguien que llegue desde una candidatura pueda entender mi perfil, revisar un caso y encontrar cómo contactar.',
     sections: [
-      ['El problema', 'La página anterior mostraba proyectos antiguos y una presentación genérica. No ofrecía un caso enlazable ni una ruta clara desde un enlace compartido hasta el contacto.'],
-      ['La decisión', 'Se crearon rutas por idioma para que cada versión tenga una URL directa. La portada concentra el perfil, el valor profesional y un único caso inicial. LinkedIn queda disponible como contacto visible en la portada y en este caso.'],
-      ['Cómo se construyó', 'La estructura usa rutas estáticas de Next.js y contenido tipado para español e inglés. El diseño prioriza jerarquía de lectura, enlaces con texto y un recorrido usable en pantalla estrecha.'],
-      ['Cómo se verifica', 'La comprobación cubre compilación, apertura de las rutas directas, navegación con teclado, ausencia de desbordamiento horizontal en móvil y el recorrido portada → caso → contacto. Los resultados de cada entrega se registran junto con el cambio.']
+      ['El problema', 'La página anterior reunía experiencia y proyectos en una sola vista. No ofrecía un caso con URL propia ni una ruta clara desde un enlace compartido hasta el contacto.'],
+      ['Mi contribución', 'Definí el alcance, reorganicé el contenido y construí la portada, el caso bilingüe y las rutas directas. También preparé los metadatos, el sitemap y el recorrido visible hacia LinkedIn.'],
+      ['Alternativa y decisión', 'Una alternativa era guardar el idioma elegido en el navegador o inferirlo de sus preferencias. Eso no garantiza qué idioma verá alguien que abre el enlace desde otra sesión o dispositivo. Elegí rutas explícitas por idioma para que la URL indique qué versión se comparte.'],
+      ['Cómo se construyó', 'La estructura usa rutas estáticas de Next.js y contenido en español e inglés. Cada versión entrega el idioma correcto en el HTML inicial y metadatos canónicos y alternos. La portada conecta el perfil con el caso y el contacto.'],
+      ['Cómo se verifica', 'La validación cubrió lint, comprobación de tipos y compilación de producción. También revisó las rutas públicas directas, el cambio de idioma, el foco por teclado y el ancho de la página en móvil, tableta y escritorio.']
     ],
-    evidence: 'Evidencia de esta iteración',
-    evidenceItems: ['La compilación de producción de Next.js finalizó correctamente.', 'La portada anterior se revisó en escritorio y móvil para definir el alcance de esta iteración.', 'El recorrido directo se verificó con Playwright antes de esta entrega.'],
+    evidence: 'Evidencia verificable',
+    evidenceItems: [
+      'yarn lint, yarn typecheck y yarn build finalizaron correctamente con Node.js 20.20.0, Yarn 1.22.22 y Next.js 16.5.1.',
+      'Las cuatro rutas canónicas públicas respondieron con HTTP 200; / redirige a /es y una ruta de idioma no admitida responde 404.',
+      'En el navegador no hubo desbordamiento horizontal a 360, 768 ni 1280 px; el foco de teclado fue visible y el selector abrió el caso en el idioma correspondiente.'
+    ],
+    evidenceLinks: [
+      ['Portada en español', '/es'],
+      ['Portada en inglés', '/en'],
+      ['Caso en español', '/es/casos/portafolio'],
+      ['Caso en inglés', '/en/case-studies/portfolio']
+    ],
     nextTitle: 'Siguiente mejora',
     nextText: 'Un caso de una integración profesional se añadirá cuando exista autorización para publicar contexto, contribución y evidencia.',
     contact: 'Contactar por LinkedIn'
@@ -39,15 +50,26 @@ const copy = {
     eyebrow: 'Case study · Portfolio',
     title: 'A portfolio that explains the work before asking for a conversation.',
     intro:
-      'The previous version grouped experience and projects on one page. This iteration reorganizes that information so someone arriving from an application can understand the profile, inspect an example, and find a contact path.',
+      'I reorganized my portfolio so someone arriving from an application can understand my profile, inspect a case study, and find a contact path.',
     sections: [
-      ['The problem', 'The previous page showed older projects and a general introduction. It did not offer a shareable case study or a clear path from a shared link to contact.'],
-      ['The decision', 'Language routes provide a direct URL for each version. The homepage focuses on the professional profile, the value offered, and one initial case. LinkedIn is a visible contact path on the homepage and in this case study.'],
-      ['How it is built', 'The structure uses static Next.js routes and typed content for Spanish and English. The design prioritizes reading hierarchy, text-labelled links, and a journey that works on narrow screens.'],
-      ['How it is verified', 'Verification covers production builds, direct route loading, keyboard navigation, no horizontal overflow on mobile, and the homepage → case study → contact journey. Each delivery records its results with the change.']
+      ['The problem', 'The previous page grouped experience and projects in one view. It did not provide a case study with its own URL or a clear path from a shared link to contact.'],
+      ['My contribution', 'I defined the scope, reorganized the content, and built the homepage, bilingual case study, and direct routes. I also prepared the metadata, sitemap, and visible path to LinkedIn.'],
+      ['Alternative and decision', 'One alternative was to store the selected language in the browser or infer it from browser preferences. That cannot guarantee what someone sees when opening a link in another session or device. I chose explicit language routes so the URL identifies the version being shared.'],
+      ['How it was built', 'The structure uses static Next.js routes and English and Spanish content. Each version sends the correct language in the initial HTML, along with canonical and alternate metadata. The homepage connects the profile to the case study and contact.'],
+      ['How it was verified', 'Validation covered lint, type checking, and a production build. It also checked the public direct routes, language switching, keyboard focus, and page width on mobile, tablet, and desktop.']
     ],
-    evidence: 'Evidence from this iteration',
-    evidenceItems: ['The Next.js production build completed successfully.', 'The prior homepage was reviewed on desktop and mobile to define this iteration.', 'The direct journey was verified with Playwright before this delivery.'],
+    evidence: 'Verifiable evidence',
+    evidenceItems: [
+      'yarn lint, yarn typecheck, and yarn build completed successfully with Node.js 20.20.0, Yarn 1.22.22, and Next.js 16.5.1.',
+      'All four canonical public routes returned HTTP 200; / redirects to /es, and an unsupported locale route returns 404.',
+      'Browser checks found no horizontal overflow at 360, 768, or 1280 px; keyboard focus was visible and the language selector opened the case in the selected language.'
+    ],
+    evidenceLinks: [
+      ['Spanish homepage', '/es'],
+      ['English homepage', '/en'],
+      ['Spanish case study', '/es/casos/portafolio'],
+      ['English case study', '/en/case-studies/portfolio']
+    ],
     nextTitle: 'Next improvement',
     nextText: 'A professional integration case study will be added when there is approval to publish its context, contribution, and evidence.',
     contact: 'Contact on LinkedIn'
@@ -83,6 +105,13 @@ export function CaseStudyPage({ locale }: CaseStudyPageProps) {
               <ul className="mt-5 space-y-3 text-slate-300">
                 {content.evidenceItems.map(item => <li key={item} className="flex gap-3"><span aria-hidden="true" className="text-sky-300">•</span><span>{item}</span></li>)}
               </ul>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                {content.evidenceLinks.map(([label, href]) => (
+                  <Link key={href} href={href} className="text-sky-300 underline underline-offset-4 transition hover:text-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
+                    {label}
+                  </Link>
+                ))}
+              </div>
             </section>
             <section>
               <h2 className="text-2xl font-semibold text-white">{content.nextTitle}</h2>
