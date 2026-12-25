@@ -31,6 +31,8 @@ const copy = {
     primaryCta: 'Ver caso de estudio',
     primaryHref: '/es/casos/portafolio',
     secondaryCta: 'Contactar por LinkedIn',
+    cvCta: 'Descargar CV (PDF)',
+    cvHref: '/cv/samuel-santiesteban-cv-es.pdf',
     evidenceTitle: 'Cómo aporto a un equipo',
     evidence: [
       ['Interfaces complejas', 'Componentes, estados y recorridos pensados para personas reales.'],
@@ -84,6 +86,8 @@ const copy = {
     primaryCta: 'Read the case study',
     primaryHref: '/en/case-studies/portfolio',
     secondaryCta: 'Contact me on LinkedIn',
+    cvCta: 'Download CV (PDF)',
+    cvHref: '/cv/samuel-santiesteban-cv-en.pdf',
     evidenceTitle: 'How I contribute to a team',
     evidence: [
       ['Complex interfaces', 'Components, states, and journeys designed around real people.'],
@@ -155,12 +159,15 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
               <h1 lang="en" className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">{headline}</h1>
               <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-300">{content.intro}</p>
               <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-400">{content.collaboration}</p>
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
                 <Link href={content.primaryHref} className="rounded-lg bg-sky-300 px-5 py-3 text-center font-semibold text-slate-950 transition hover:bg-sky-200">
                   {content.primaryCta}
                 </Link>
                 <a href={linkedInUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-slate-500 px-5 py-3 text-center font-semibold text-slate-100 transition hover:border-sky-300 hover:text-sky-200">
                   {content.secondaryCta}
+                </a>
+                <a href={content.cvHref} download className="rounded-lg px-2 py-3 text-center font-semibold text-sky-300 underline underline-offset-4 transition hover:text-sky-200">
+                  {content.cvCta}
                 </a>
               </div>
             </div>
