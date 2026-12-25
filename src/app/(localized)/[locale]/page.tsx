@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 
 import { PortfolioPage } from '@/components/portfolio/PortfolioPage'
+import { getOgImages } from '@/utils/ogImage'
 
 interface PageProps {
   params: Promise<{ locale: string }>
@@ -10,7 +11,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params
   if (locale === 'es') {
-    const title = 'Samuel Santiesteban | Desarrollo frontend'
+    const title = 'Samuel Santiesteban | Software Engineer, Fullstack & Frontend'
     const description =
       'Desarrollo frontend de aplicaciones y comercio electrónico con React, Next.js y TypeScript.'
 
@@ -28,13 +29,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         siteName: 'Samuel Santiesteban',
         locale: 'es_ES',
         type: 'website',
-        alternateLocale: ['en_US']
+        alternateLocale: ['en_US'],
+        images: getOgImages('es')
       },
-      twitter: { card: 'summary', title, description }
+      twitter: { card: 'summary_large_image', title, description }
     }
   }
 
-  const title = 'Samuel Santiesteban | Frontend development'
+  const title = 'Samuel Santiesteban | Software Engineer, Fullstack & Frontend'
   const description =
     'Frontend development for web applications and e-commerce with React, Next.js, and TypeScript.'
 
@@ -52,9 +54,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: 'Samuel Santiesteban',
       locale: 'en_US',
       type: 'website',
-      alternateLocale: ['es_ES']
+      alternateLocale: ['es_ES'],
+      images: getOgImages('en')
     },
-    twitter: { card: 'summary', title, description }
+    twitter: { card: 'summary_large_image', title, description }
   }
 }
 

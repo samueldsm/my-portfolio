@@ -11,6 +11,9 @@ const linkedInUrl =
   'https://www.linkedin.com/in/samuel-david-santiesteban-macias/'
 const githubUrl = 'https://github.com/samueldsm/'
 
+// Titular de LinkedIn; se mantiene en inglés en ambos idiomas.
+const headline = 'Software Engineer | Fullstack & Frontend Specialist'
+
 const copy = {
   es: {
     language: 'EN',
@@ -20,8 +23,7 @@ const copy = {
       ['Caso de estudio', '#caso'],
       ['Contacto', '#contacto']
     ],
-    eyebrow: 'Desarrollo frontend',
-    title: 'Aplicaciones y comercio electrónico hechos para avanzar.',
+    eyebrow: 'Aplicaciones web y comercio electrónico',
     intro:
       'Soy Samuel Santiesteban, ingeniero informático y desarrollador frontend. Construyo y mantengo aplicaciones y tiendas en línea con React, Next.js y TypeScript.',
     collaboration:
@@ -36,10 +38,24 @@ const copy = {
       ['Calidad de entrega', 'Cambios revisables, pruebas de navegación y comunicación entre disciplinas.']
     ],
     experienceTitle: 'Experiencia',
-    experienceRole: 'Desarrollador frontend',
-    experienceCompany: 'Empresa de desarrollo web',
-    experienceText:
-      'Construyo y mantengo aplicaciones y tiendas en línea. Mi trabajo combina interfaces, integraciones y colaboración con equipos de Producto, Diseño, Backend y QA.',
+    experience: [
+      {
+        period: 'Septiembre de 2023 — actualidad',
+        role: 'Desarrollador web frontend',
+        company: 'Crinnotech LLC',
+        text: 'Desarrollo y mantengo aplicaciones web multi-tenant con React, Next.js y TypeScript para clientes internacionales de viajes, turismo y comercio electrónico. Participo en revisiones de código y pruebas automatizadas con Vitest y Playwright, e incorporo herramientas de IA al flujo de desarrollo.'
+      },
+      {
+        period: 'Septiembre de 2022 — enero de 2023',
+        role: 'Profesor de Programación Web',
+        company: 'Universidad de las Ciencias Informáticas (UCI)'
+      },
+      {
+        period: 'Abril — julio de 2022',
+        role: 'Profesor de Sistemas de Bases de Datos',
+        company: 'Universidad de las Ciencias Informáticas (UCI)'
+      }
+    ],
     caseKicker: 'Caso de estudio',
     caseTitle: 'Renovar un portafolio para una candidatura técnica',
     caseText:
@@ -60,8 +76,7 @@ const copy = {
       ['Case study', '#case-study'],
       ['Contact', '#contact']
     ],
-    eyebrow: 'Frontend development',
-    title: 'Web applications and e-commerce built to move forward.',
+    eyebrow: 'Web applications and e-commerce',
     intro:
       'I am Samuel Santiesteban, a computer engineer and frontend developer. I build and maintain web applications and online stores with React, Next.js, and TypeScript.',
     collaboration:
@@ -76,10 +91,24 @@ const copy = {
       ['Delivery quality', 'Reviewable changes, navigation testing, and collaboration across disciplines.']
     ],
     experienceTitle: 'Experience',
-    experienceRole: 'Frontend developer',
-    experienceCompany: 'Web development company',
-    experienceText:
-      'I build and maintain web applications and online stores. My work combines interfaces, integrations, and collaboration with product, design, backend, and QA teams.',
+    experience: [
+      {
+        period: 'September 2023 — present',
+        role: 'Frontend Web Developer',
+        company: 'Crinnotech LLC',
+        text: 'I develop and maintain multi-tenant web applications with React, Next.js, and TypeScript for international clients in travel, tourism, and e-commerce. I take part in code reviews and automated testing with Vitest and Playwright, and bring AI tools into the development workflow.'
+      },
+      {
+        period: 'September 2022 — January 2023',
+        role: 'Web Programming Professor',
+        company: 'Universidad de las Ciencias Informáticas (UCI)'
+      },
+      {
+        period: 'April — July 2022',
+        role: 'Database Systems Professor',
+        company: 'Universidad de las Ciencias Informáticas (UCI)'
+      }
+    ],
     caseKicker: 'Case study',
     caseTitle: 'Renewing a portfolio for a technical application',
     caseText:
@@ -104,13 +133,13 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
     <>
       <main className="overflow-hidden">
         <div className="mx-auto max-w-6xl px-6 py-6 sm:px-10 lg:px-12">
-          <header className="flex items-center justify-between border-b border-slate-700/70 pb-5">
+          <header className="flex flex-wrap items-center justify-between gap-y-3 border-b border-slate-700/70 pb-3 md:pb-5">
             <Link href={`/${locale}`} className="font-semibold tracking-tight text-white">
               Samuel Santiesteban
             </Link>
-            <nav aria-label={locale === 'es' ? 'Navegación principal' : 'Main navigation'} className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+            <nav aria-label={locale === 'es' ? 'Navegación principal' : 'Main navigation'} className="order-last flex w-full flex-wrap items-center gap-x-6 text-sm text-slate-300 md:order-none md:w-auto">
               {content.navigation.map(([label, href]) => (
-                <Link key={href} href={href} className="transition hover:text-sky-300">
+                <Link key={href} href={href} className="py-3 transition hover:text-sky-300 md:py-0">
                   {label}
                 </Link>
               ))}
@@ -123,7 +152,7 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
           <section className="grid gap-12 py-20 lg:grid-cols-[1.35fr_0.65fr] lg:py-28">
             <div>
               <p className="mb-5 font-mono text-sm font-semibold uppercase tracking-[0.18em] text-sky-300">{content.eyebrow}</p>
-              <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-6xl">{content.title}</h1>
+              <h1 lang="en" className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">{headline}</h1>
               <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-300">{content.intro}</p>
               <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-400">{content.collaboration}</p>
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -155,12 +184,16 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
 
           <section id={sectionIds.experience} aria-labelledby="experience-heading" className="grid gap-8 py-20 lg:grid-cols-[0.45fr_1fr]">
             <h2 id="experience-heading" className="text-2xl font-semibold text-white">{content.experienceTitle}</h2>
-            <article className="border-l-2 border-sky-300 pl-6">
-              <p className="font-mono text-sm text-sky-300">2023 — {locale === 'es' ? 'actualidad' : 'present'}</p>
-              <h3 className="mt-3 text-xl font-semibold text-white">{content.experienceRole}</h3>
-              <p className="mt-1 text-slate-400">{content.experienceCompany}</p>
-              <p className="mt-4 max-w-2xl leading-7 text-slate-300">{content.experienceText}</p>
-            </article>
+            <div className="space-y-10">
+              {content.experience.map(item => (
+                <article key={item.period} className="border-l-2 border-sky-300 pl-6">
+                  <p className="font-mono text-sm text-sky-300">{item.period}</p>
+                  <h3 className="mt-3 text-xl font-semibold text-white">{item.role}</h3>
+                  <p className="mt-1 text-slate-400">{item.company}</p>
+                  {'text' in item && <p className="mt-4 max-w-2xl leading-7 text-slate-300">{item.text}</p>}
+                </article>
+              ))}
+            </div>
           </section>
 
           <section id={sectionIds.caseStudy} aria-labelledby="case-heading" className="rounded-2xl border border-slate-700 bg-gradient-to-br from-slate-900 to-slate-950 p-8 sm:p-12">
