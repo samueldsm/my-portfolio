@@ -48,6 +48,6 @@ En el sitio público se inspeccionó el destino de LinkedIn, sin abrirlo ni envi
 
 - Los resultados de CI y Vercel corresponden al PR integrado, no al copy local actualizado; este último sí pasó los comandos locales y la comprobación de navegador descritos arriba.
 - No se ejecutó auditoría automatizada de contraste/accesibilidad, medición de rendimiento ni auditoría de avisos de dependencias.
-- El build mantiene el aviso de React 18 en Next.js 16; planificar React 19 antes de migrar a Next.js 17.
+- Esta validación usó React 18.3.1. `main` ya incluye React 19 (PR #10), así que el aviso de React 18 no aplica a esa rama.
 - Falta recoger comentarios de lectores externos. Un segundo caso profesional requiere confirmar la autorización de su contenido y evidencia.
 - La revisión visual automatizada se limitó a estructura accesible, foco y desbordamiento; no se hizo una evaluación humana con participantes.
