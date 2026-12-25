@@ -14,7 +14,8 @@ export const metadata: Metadata = {
   title: { default: 'Samuel Santiesteban', template: '%s - Samuel Santiesteban' },
   description:
     'Samuel Santiesteban builds web applications and e-commerce experiences with React, Next.js, and TypeScript.',
-  icons: { icon: '/favicon.ico' }
+  icons: { icon: '/favicon.ico' },
+  verification: { google: 'VJBXWqLdya10uL9xRTVbAuPNYQ9G0sFo11HwSeF4zr4' }
 }
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 }
